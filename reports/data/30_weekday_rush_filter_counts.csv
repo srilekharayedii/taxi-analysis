@@ -1,0 +1,15 @@
+step_order,step,rows_total,rows_fact_trips,rows_fact_trips_flex
+1,"v_trips_demand, all rows (before filters)",11249528,8142311,3107217
+2,after join to dim_date and dim_zone (inner joins),11249528,8142311,3107217
+3,after weekday filter (dim_date.is_weekend = false),7883407,5912605,1970802
+4,"after hour filter (pickup_hour IN 16,17,18)",1596764,1266931,329833
+5,after known-zone filter (is_known_nyc_zone = true) = analysis rows,1594397,1264600,329797
+6,"check: removed by known-zone filter, zone 264 Unknown",1807,1782,25
+7,"check: removed by known-zone filter, zone 265 Outside of NYC",560,549,11
+8,"check: analysis rows on weekday holidays (2026-09-07 Labor Day, 2026-10-12 Columbus/Indigenous Peoples Day), kept",39057,30440,8617
+9,"check: analysis rows that are reversals (is_negative_total), kept",6790,6783,7
+10,check: fact_trips table row count (should equal step 1 rows_fact_trips),8142311,,
+11,check: weekday dates in dim_date,65,,
+12,check: trips of rank-10 zone,44685,,
+13,"check: trips of rank-11 zone (must be < rank 10, else tie)",44588,,
+14,check: known zones with >= 1 analysis trip,253,,

@@ -98,3 +98,18 @@ Template:
 - Rows: twins 328,815 → 328,814. v_trips_demand 11,249,527 → 11,249,528. Fact tables unchanged
   (8,142,311 + 3,436,031 + 512 removed = 11,578,854 raw, reconciles).
 - Evidence: sql/21_clean_reconciliation.sql. 35 tests pass (new: non-twins have no exact twin).
+
+## 2026-12-16: Finding: busiest weekday 4-7pm pickup zones and their average fare vs rest of city
+- Type: finding
+- Definitions: weekday = dim_date.is_weekend = false (holidays 2026-09-07 and 2026-10-12 kept,
+  39,057 analysis rows); window = pickup_hour 16-18; trips and fares from v_trips_demand (both fact
+  tables minus Flex twins); known NYC zones only; fare = AVG(fare_amount), trip-weighted; reversal
+  rows included. Sensitivity: fact_trips-only fare; fare excluding reversals.
+- Rows: v_trips_demand 11,249,528 -> weekday 7,883,407 (-3,366,121) -> pickup_hour 16-18 1,596,764
+  (-6,286,643) -> known zones 1,594,397 (-2,367: zone 264 1,807, zone 265 560).
+- What: Top 10 zones = 9 Manhattan zones + JFK Airport, 615,274 trips (38.59% of window trips).
+  Average fare top 10 combined $22.38 vs rest of city $21.82 (+2.5%); fact_trips only $21.34 vs
+  $18.41 (+15.9%). The difference is driven by JFK ($64.58); each of the 9 Manhattan zones is below
+  the rest-of-city average. Excluding reversals changes averages by at most $0.25 except JFK (+$1.71).
+- Evidence: sql/28_weekday_rush_top_zones.sql, sql/29_weekday_rush_top10_vs_rest.sql,
+  sql/30_weekday_rush_filter_counts.sql (CSVs in reports/data/).

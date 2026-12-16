@@ -1,0 +1,4 @@
+group,zones,trips,share_of_window_trips_pct,avg_fare_usd,avg_fare_usd_fact_trips_only,avg_fare_usd_excl_reversals,avg_total_usd,trips_fact_trips_only,reversal_rows,avg_fare_diff_vs_rest_usd,avg_fare_diff_vs_rest_pct,avg_fare_fact_trips_only_diff_vs_rest_usd,avg_fare_fact_trips_only_diff_vs_rest_pct,avg_total_diff_vs_rest_usd,avg_total_diff_vs_rest_pct
+top10_combined,10,615274,38.59,22.38,21.34,22.63,34.0,551096,2945,0.55,2.5,2.93,15.9,1.9,5.9
+rest_of_city,243,979123,61.41,21.82,18.41,21.98,32.1,713504,3845,,,,,,
+all_known_zones,253,1594397,100.0,22.03,19.68,22.23,32.83,1264600,6790,,,,,,

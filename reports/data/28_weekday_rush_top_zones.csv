@@ -1,0 +1,12 @@
+rank,group,zone,borough,zones_in_row,trips,avg_fare_usd,avg_fare_usd_fact_trips_only,avg_fare_usd_excl_reversals,avg_total_usd,trips_fact_trips_only,reversal_rows,share_of_window_trips_pct
+1,top10,Upper East Side South,Manhattan,1,88076,14.91,13.28,15.02,24.55,80152,321,5.52
+2,top10,Midtown Center,Manhattan,1,86919,18.3,16.73,18.43,29.14,78675,316,5.45
+3,top10,Upper East Side North,Manhattan,1,75493,15.58,13.47,15.67,25.03,66187,225,4.73
+4,top10,JFK Airport,Queens,1,66596,64.58,64.58,66.29,87.2,66592,908,4.18
+5,top10,Midtown East,Manhattan,1,62250,17.76,16.34,17.87,28.64,56684,212,3.9
+6,top10,Midtown North,Manhattan,1,50020,17.74,16.14,17.89,28.34,45134,210,3.14
+7,top10,Union Sq,Manhattan,1,48793,18.19,15.21,18.3,28.23,39430,158,3.06
+8,top10,Murray Hill,Manhattan,1,47033,19.04,16.62,19.2,29.65,38330,191,2.95
+9,top10,Lincoln Square East,Manhattan,1,45409,15.81,13.91,15.9,25.53,39330,148,2.85
+10,top10,Times Sq/Theatre District,Manhattan,1,44685,19.95,18.44,20.2,31.2,40582,256,2.8
+,rest_of_city,Rest of city,All other known zones,243,979123,21.82,18.41,21.98,32.1,713504,3845,61.41
