@@ -1,0 +1,40 @@
+# ---- Data: never commit (large, and can be re-downloaded) ----
+# Ignore everything inside data/ ...
+data/**
+# ...but keep the folder structure (the .gitkeep placeholders)
+!data/**/
+!data/**/.gitkeep
+
+# Data file types anywhere else in the project, just in case
+*.parquet
+*.csv
+*.csv.gz
+*.json.gz
+*.zip
+
+# ...except small analysis results, which reports depend on (keep these small!)
+!reports/data/*.csv
+
+# ---- DuckDB database files ----
+*.duckdb
+*.duckdb.wal
+*.db
+
+# ---- Python virtual environment ----
+.venv/
+
+# ---- Python cache ----
+__pycache__/
+*.pyc
+
+# ---- Jupyter ----
+.ipynb_checkpoints/
+
+# ---- Secrets / local settings ----
+.env
+
+# ---- macOS ----
+.DS_Store
+
+# ---- pytest ----
+.pytest_cache/
